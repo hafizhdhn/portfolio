@@ -1,4 +1,5 @@
-BRIEF.md
-prompt-portfolio.md
-.claude/
-playwright/
+node_modules/
+build/
+.react-router/
+.vercel/
+.env*

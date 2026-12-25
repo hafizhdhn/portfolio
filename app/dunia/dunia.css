@@ -1,0 +1,189 @@
+/* Papan gambar: 1440 x 760 di laptop, 360 x 708 di HP.
+   --u = besar satu satuan papan di layar pengunjung. --alas = jarak lantai dari bawah layar. */
+.dunia {
+  --lebar: 1440; --tinggi: 760; --alas: 92px;
+  --u: min(100vw / 1440, (100svh - 92px) / 760);
+  position: relative;
+}
+.ukur { position: absolute; top: 0; left: 0; height: 100svh; width: calc(100 * var(--u)); visibility: hidden; pointer-events: none; }
+.papan { position: absolute; bottom: var(--alas); left: calc(50% - var(--lebar) / 2 * var(--u)); width: calc(var(--lebar) * var(--u)); height: calc(var(--tinggi) * var(--u)); }
+.benda { position: absolute; left: calc(var(--xl) * var(--u)); top: calc(var(--yl) * var(--u)); width: calc(var(--wl) * var(--u)); height: calc(var(--hl) * var(--u)); rotate: var(--rl); }
+.cuma-hp { display: none; }
+@media (hover: none) { .cuma-tetikus { display: none; } }
+.lantai { position: absolute; left: -100vw; right: -100vw; top: calc(744 * var(--u)); height: calc(16 * var(--u)); background: url(/gambar/lantai-1440.svg) repeat-x center / calc(1440 * var(--u)) 100%; }
+
+.kata { position: absolute; z-index: 3; left: max(24px, 50% - 630 * var(--u)); top: max(76px, 100svh - var(--alas) - 700 * var(--u)); width: max(390px, 540 * var(--u)); }
+.kata h1, .kata h2 { font: 700 max(44px, calc(var(--fs, 80) * var(--u)))/.92 var(--judul); margin: 0 0 .22em; }
+.kata h2 { white-space: nowrap; }
+.kata p { margin: 0 0 14px; font-size: clamp(16px, 20 * var(--u), 26px); line-height: 1.5; max-width: 34em; }
+.catatan { font-size: clamp(15px, 18 * var(--u), 22px); }
+.sebaris { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+
+.cetakan { background: var(--kertas); padding: calc(13 * var(--u)); box-shadow: 0 0 0 max(2px, calc(3 * var(--u))) var(--tinta); }
+.cetakan picture, .cetakan img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.selotip { position: absolute !important; left: 34%; top: calc(-14 * var(--u)); width: 32% !important; height: calc(29 * var(--u)) !important; rotate: 3deg; }
+.hp-layar { position: absolute; left: 5.7%; top: 7%; width: 88.6%; height: 87.8%; border-radius: calc(20 * var(--u)); overflow: hidden; background: #fff; }
+.hp-layar img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.tumpuk { position: absolute !important; inset: 0; }
+.chat { display: grid; place-items: start center; container-type: inline-size; }
+.chat .doodle { position: absolute; inset: 0; }
+.chat-kata { position: relative; padding-top: 7.5cqw; font-size: 6.4cqw; line-height: 1.2; white-space: nowrap; }
+.adegan-hilwa .chat { display: none; }
+
+.adegan-roblox { --fs: 72; }
+.adegan-roblox .sebaris { width: max-content; max-width: calc(100vw - 48px); }
+.balok-jatuh { position: absolute; background: url(/gambar/balok-marun.svg) 0 0 / 300% 100%; animation: goyang-latar .6s step-end infinite; }
+@keyframes goyang-latar { 0% { background-position-x: 0 } 33.33% { background-position-x: 50% } 66.66% { background-position-x: 100% } }
+
+.barang button { all: unset; box-sizing: border-box; display: block; width: 100%; height: 100%; cursor: grab; position: relative; touch-action: manipulation; }
+.barang button[data-seret] { cursor: grabbing; }
+.barang button:hover .doodle:last-of-type { scale: 1.08; }
+.barang button .doodle { transition: scale .18s; }
+.barang button:focus-visible { outline: 3px solid var(--kertas); outline-offset: 6px; border-radius: 12px; }
+.barang .lingkar { position: absolute; inset: -25%; width: 150%; height: 150%; }
+.barang-nama span { display: block; text-align: center; font-size: clamp(13px, 18 * var(--u), 22px); line-height: 1.3; white-space: nowrap; }
+.kartu-barang { display: inline-flex; flex-direction: column; margin-top: 4px; padding: 10px 20px 12px; border: 3px solid var(--kertas); border-radius: 18px 14px 20px 12px / 14px 20px 12px 18px; }
+.kartu-barang strong { font: 700 1.5em/1.1 var(--judul); }
+
+.adegan-panggung { --fs: 72; }
+.adegan-panggung .kata { width: max(210px, 266 * var(--u)); top: max(96px, 100svh - var(--alas) - 660 * var(--u)); left: max(24px, 50% - 634 * var(--u)); }
+.sorot { opacity: .8; }
+.ini-gua { position: absolute; left: 60%; top: 4%; font: 700 calc(.075 * 632 * var(--u))/1 var(--judul); }
+.panah-ini { position: absolute; inset: calc(13 * var(--u)); width: calc(100% - 26 * var(--u)); height: calc(100% - 26 * var(--u)); }
+.panah-ini path { fill: none; stroke: var(--kertas); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.berlabel .label { position: absolute; top: calc(100% + 6px + 8 * var(--u)); left: 50%; translate: -50% 0; width: max-content; max-width: max(150px, 200 * var(--u)); text-align: center; font-size: clamp(14px, 18 * var(--u), 21px); line-height: 1.25; }
+.tirai { display: none; }
+.tirai-atas { position: absolute; left: -100vw; right: -100vw; top: calc(-140 * var(--u)); height: calc(210 * var(--u)); background: url(/gambar/tirai-atas.svg) repeat-x center bottom / calc(1000 * var(--u)) auto; pointer-events: none; }
+
+.dialog { margin: 0; padding: 18px 32px 22px; font: 700 clamp(26px, 42 * var(--u), 52px)/1.05 var(--judul); background: var(--tinta); border: 4px solid var(--kertas); border-radius: 26px 20px 28px 18px / 20px 28px 18px 26px; }
+.lewati, .intro, .pilih-adegan { display: none; }
+.kamar { --fs: 112; background: var(--tinta); }
+.kamar .kata { top: max(96px, 100svh - var(--alas) - 580 * var(--u)); }
+.kamar .kata p { font-size: clamp(17px, 24 * var(--u), 30px); max-width: 19em; }
+.petunjuk { display: inline-flex; align-items: center; gap: 10px; }
+.petunjuk .doodle { width: 20px; height: 28px; }
+
+/* Urutan tumpukan di kamar: meja, laptop, lorong, lalu benda yang terbang */
+.kamar-isi .benda { z-index: 3; }
+.kamar-isi [data-b='kamar/cahaya-layar'], .kamar-isi [data-b='kamar/meja'] { z-index: 0; }
+.kamar-isi .depan-laptop { z-index: 1; }
+.lubang { position: absolute; z-index: 2; inset: -100vh -100vw; background: var(--tinta); }
+.lubang .lorong { margin: 100vh 0 0 100vw; }
+
+/* ---------- Tanpa motion: semua adegan diam, ditumpuk ke bawah ---------- */
+.adegan, .kamar { position: relative; min-height: 100svh; overflow: clip; }
+.papan-apis, .tanah, .terbang, .lubang { display: none; }
+.apis-cadangan { display: block; }
+.apis-cadangan img { width: 100%; height: 100%; filter: var(--garis-tepi); }
+.kamar { padding-bottom: 170px; height: calc(100svh + 170px); }
+.kamar .papan { bottom: calc(var(--alas) + 170px); }
+.dialog-tempat { position: absolute; inset: auto 24px 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+
+/* ---------- Dengan motion ---------- */
+html[data-gerak] {
+  .dunia { height: calc(var(--panjang) * 100svh + 100lvh); }
+  .layar { position: sticky; top: 0; height: 100lvh; overflow: clip; }
+  .strip { position: absolute; z-index: 1; inset: 0 0 auto; height: 100svh; }
+  .adegan { position: absolute; inset: 0; min-height: 0; left: calc(var(--i) * 100%); width: 100%; overflow: visible; }
+  .kamar { position: absolute; z-index: 2; inset: 0; height: 100svh; min-height: 0; padding: 0; background: none; overflow: visible; pointer-events: none; }
+  .kamar a, .kamar button, .kamar-latar { pointer-events: auto; }
+  .kamar .papan { bottom: var(--alas); }
+  .kamar-latar { position: absolute; inset: 0 0 -50vh; background: var(--tinta); }
+  .kamar[data-jauh] { visibility: hidden; }
+  .adegan[data-jauh] .papan:not([data-tetap]) { visibility: hidden; }
+  [data-jauh] .getar, [data-jauh] .balok-jatuh { animation-play-state: paused; }
+  .apis-cadangan { display: none; }
+  .terbang, .lubang { display: block; }
+  .papan-apis { display: block; pointer-events: none; z-index: 4; }
+  .apis-tetap { position: absolute; left: calc((1246 - 182.5 * .9957) * var(--u)); top: calc((757 - 496.5) * var(--u)); width: calc(499.6 * var(--u)); transform-origin: 36.5% 95.9%; }
+  .dialog-tempat { inset: auto 0 calc(var(--alas) - 30px); display: block; }
+  .dialog { position: absolute; bottom: 0; left: 0; right: 0; margin-inline: auto; width: fit-content; max-width: calc(100% - 40px); text-align: center; }
+  .chat { display: grid !important; }
+  .tirai { display: block; }
+  .pilih-adegan { display: block; position: absolute; z-index: 6; left: max(20px, 50% - 630 * var(--u)); top: calc(100svh - 60px); }
+}
+.pilih-adegan > button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; padding: 8px 4px; font-size: 17px; }
+.pilih-adegan > button:focus-visible { outline: 3px solid var(--kertas); outline-offset: 2px; border-radius: 8px; }
+.pilih-adegan > button .doodle { width: 110px; height: 8px; display: block; }
+.pilih-adegan ol { position: absolute; bottom: calc(100% + 8px); left: -8px; margin: 0; padding: 10px; list-style: none; width: max-content; background: var(--tinta); border: 3px solid var(--kertas); border-radius: 18px 14px 20px 12px / 14px 20px 12px 18px; }
+.pilih-adegan li > * { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 40px; padding: 7px 16px; cursor: pointer; border-radius: 10px; }
+.pilih-adegan li > *:hover, .pilih-adegan [aria-current] { background: var(--terang); }
+.pilih-adegan li > *:focus-visible { outline: 3px solid var(--kertas); }
+
+/* ---------- Intro: 3 detik, sekali saja, murni CSS ---------- */
+html[data-intro] {
+  .intro { display: block; }
+  .kamar-isi { animation: nyala .5s 2s both; }
+  .kamar .lantai { animation: nyala .3s 2s both; }
+  .apis-tetap .apis { animation: nyala .4s 2.1s both; }
+  .intro-garis { animation: gambar-garis 1.2s .5s cubic-bezier(.55,0,.6,1) both, padam .5s 2.1s forwards; }
+  .intro-pensil { animation: jalan-pensil 1.3s .45s cubic-bezier(.55,0,.6,1) both; }
+  .intro-mata { animation: padam .1s 2.2s forwards; }
+  .intro-mata .doodle:first-child { animation: kedip 3s step-end both; }
+  .intro-mata .tumpuk { animation: kedip2 3s step-end both; }
+  .kamar h1 { animation: gambar-garis .8s .55s cubic-bezier(.4,0,.6,1) both; }
+  .intro-nanti { animation: muncul-naik .5s 2.2s both; }
+  .lewati { display: inline-flex; position: absolute; left: max(20px, 50% - 630 * var(--u)); top: calc(100svh - 66px); z-index: 7; }
+  .pilih-adegan { visibility: hidden; }
+}
+@keyframes nyala { from { opacity: 0 } }
+@keyframes padam { to { opacity: 0 } }
+@keyframes gambar-garis { from { clip-path: inset(-10% 100% -10% 0) } to { clip-path: inset(-10% 0 -10% 0) } }
+@keyframes jalan-pensil { from { translate: 0 0; rotate: -8deg } 30% { rotate: 6deg } 60% { rotate: -10deg } to { translate: 105vw -40px; rotate: 4deg } }
+@keyframes kedip { 0% { visibility: visible } 33% { visibility: hidden } 38% { visibility: visible } }
+@keyframes kedip2 { 0% { visibility: hidden } 33% { visibility: visible } 38% { visibility: hidden } }
+@keyframes muncul-naik { from { opacity: 0; translate: 0 16px } }
+
+/* Laptop kecil: layarnya pendek, jadi kartunya satu baris */
+@media (max-height: 740px) and (min-aspect-ratio: 1/1) {
+  .kartu-barang { flex-direction: row; align-items: baseline; gap: 12px; padding: 5px 18px 8px; }
+  .kata p { margin-bottom: 10px; }
+}
+@media (max-height: 630px) and (min-aspect-ratio: 1/1) {
+  .dunia { --alas: 50px; }
+  .kata { top: 64px; }
+  html[data-gerak] .pilih-adegan { top: calc(100svh - 47px); }
+  .tombol-jeda { bottom: 2px; }
+  .kata h2 { font-size: max(32px, calc(66 * var(--u))); }
+  .kata .tombol { min-height: 42px; font-size: 21px; }
+}
+
+/* ---------- HP dan layar tegak ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .dunia { --lebar: 360; --tinggi: 708; --alas: 80px; --u: min(100vw / 360, (100svh - 336px) / 432); }
+  .benda { left: calc(var(--xh) * var(--u)); top: calc(var(--yh) * var(--u)); width: calc(var(--wh) * var(--u)); height: calc(var(--hh) * var(--u)); rotate: var(--rh); }
+  .benda[data-hp='tidak'], .cuma-laptop { display: none !important; }
+  .cuma-hp { display: block; }
+  .lantai { top: calc(692 * var(--u)); height: max(10px, 12 * var(--u)); background-size: max(900px, 1000 * var(--u)) 100%; }
+  .kata, .kamar .kata, .adegan-panggung .kata { left: max(20px, 50% - 310px); right: 20px; top: 70px; width: auto; max-width: 620px; }
+  .kata h2 { font-size: clamp(30px, 9vw, 60px); }
+  .kamar h1 { font-size: clamp(42px, 12.3vw, 84px); }
+  .kata h2 br, .kata h1 br { display: none; }
+  .adegan-roblox h2 { white-space: normal; }
+  .adegan-roblox .sebaris { width: auto; }
+  .kata .sebaris { flex-wrap: nowrap; gap: 14px; }
+  .kata .tombol { flex: none; }
+  .kata p, .kamar .kata p { font-size: clamp(16px, 4.4vw, 24px); line-height: 1.42; margin-bottom: 10px; }
+  .catatan { font-size: 15px; line-height: 1.3; }
+  .cetakan { padding: calc(8 * var(--u)); }
+  .panah-ini { inset: calc(8 * var(--u)); width: calc(100% - 16 * var(--u)); height: calc(100% - 16 * var(--u)); }
+  .selotip { top: calc(-7 * var(--u)); height: calc(14 * var(--u)) !important; }
+  .hp-layar { border-radius: calc(11 * var(--u)); }
+  .kartu-barang { flex-direction: row; align-items: baseline; gap: 10px; padding: 6px 14px 8px; font-size: 15px !important; }
+  .barang-nama span { font-size: clamp(11px, 13 * var(--u), 24px); }
+  .ini-gua { left: auto; right: 6%; font-size: calc(26 * var(--u)); white-space: nowrap; }
+  .berlabel .label { font-size: clamp(11.5px, 12 * var(--u), 20px); max-width: none; white-space: nowrap; top: auto; bottom: calc(100% + 3px); left: calc(4 * var(--u)); translate: 0; }
+  .benda[data-b='panggung/tangga'] .label { left: auto; right: calc(-20 * var(--u)); width: min-content; white-space: normal; text-align: right; line-height: 1.15; }
+  .tirai-atas { top: calc(180 * var(--u)); height: calc(60 * var(--u)); background-size: calc(500 * var(--u)) auto; display: none; }
+  .dialog { padding: 12px 20px 16px; font-size: clamp(23px, 6.9vw, 44px); text-wrap: balance; }
+  html[data-gerak] {
+    .adegan { left: 0; top: calc(var(--i) * 100%); height: 100%; bottom: auto; }
+    .adegan .lantai { display: none; }
+    .tanah { display: block; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; top: calc(100svh - 80px - 10 * var(--u)); background: linear-gradient(var(--latar), var(--latar)) 0 8px no-repeat; }
+    .tanah .lantai { top: -4px; }
+    .apis-tetap { left: calc((290 - 88) * var(--u)); top: calc((703 - 240) * var(--u)); width: calc(241.2 * var(--u)); }
+    .dialog-tempat { inset: 84px 0 auto; }
+    .dialog { bottom: auto; top: 0; }
+    .pilih-adegan { left: 16px; top: calc(100svh - 56px); }
+  }
+}

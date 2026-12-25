@@ -1,0 +1,144 @@
+/* Gerakan karakter Apis dan kucingnya.
+   Tiap gambar punya kelas f0, f1, f2: tiga versi garis yang bergantian tiap 0,2 detik. */
+
+.apis { position: relative; height: var(--tinggi); aspect-ratio: 1100 / 1140; }
+.apis svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.apis svg g { transform-box: view-box; }
+.apis-badan { position: absolute; inset: 0; transform-origin: 36.5% 95%; }
+.apis-jalan, .apis-diam { position: absolute; inset: 0; }
+.apis[data-keadaan='diam'] .apis-jalan,
+.apis[data-keadaan='jalan'] .apis-diam { display: none; }
+
+/* Hadap kiri = dicerminkan. Titik cerminnya di badan Apis (402 dari 1100). */
+.apis { transform-origin: 36.5% 50%; }
+.apis[data-arah='kiri'] { transform: scaleX(-1); }
+
+/* ---------- Garis bergetar ---------- */
+@keyframes getar { 0% { visibility: visible } 33.3333% { visibility: hidden } 100% { visibility: hidden } }
+.apis .f { animation: getar .6s step-end infinite; }
+.apis .f1, .apis .f2 { visibility: hidden; }
+.apis .f1 { animation-delay: -.4s; }
+.apis .f2 { animation-delay: -.2s; }
+
+/* ---------- Jalan: 8 pose, dipilih lewat data-pose dari JavaScript ---------- */
+.apis-jalan .l { visibility: hidden; }
+.apis-jalan[data-pose='0'] .l0,
+.apis-jalan[data-pose='1'] .l1,
+.apis-jalan[data-pose='2'] .l2,
+.apis-jalan[data-pose='3'] .l3,
+.apis-jalan[data-pose='4'] .l4,
+.apis-jalan[data-pose='5'] .l5,
+.apis-jalan[data-pose='6'] .l6,
+.apis-jalan[data-pose='7'] .l7 { visibility: visible; }
+.apis-jalan .kepala { transform-origin: 408px 368px; }
+.apis-jalan .k-naik { transform-origin: 820px 960px; }
+.apis-jalan[data-pose='0'] .naik { transform: translateY(7px); }
+.apis-jalan[data-pose='0'] .kepala { transform: translateY(0.0px) rotate(0.00deg); }
+.apis-jalan[data-pose='0'] .k-naik { transform: translateY(4.0px) rotate(0.50deg); }
+.apis-jalan[data-pose='1'] .naik { transform: translateY(0px); }
+.apis-jalan[data-pose='1'] .kepala { transform: translateY(2.4px) rotate(1.06deg); }
+.apis-jalan[data-pose='1'] .k-naik { transform: translateY(-4.0px) rotate(0.49deg); }
+.apis-jalan[data-pose='2'] .naik { transform: translateY(-7px); }
+.apis-jalan[data-pose='2'] .kepala { transform: translateY(0.0px) rotate(1.50deg); }
+.apis-jalan[data-pose='2'] .k-naik { transform: translateY(4.0px) rotate(-0.50deg); }
+.apis-jalan[data-pose='3'] .naik { transform: translateY(0px); }
+.apis-jalan[data-pose='3'] .kepala { transform: translateY(-2.4px) rotate(1.06deg); }
+.apis-jalan[data-pose='3'] .k-naik { transform: translateY(-4.0px) rotate(-0.49deg); }
+.apis-jalan[data-pose='4'] .naik { transform: translateY(7px); }
+.apis-jalan[data-pose='4'] .kepala { transform: translateY(-0.0px) rotate(0.00deg); }
+.apis-jalan[data-pose='4'] .k-naik { transform: translateY(4.0px) rotate(0.50deg); }
+.apis-jalan[data-pose='5'] .naik { transform: translateY(0px); }
+.apis-jalan[data-pose='5'] .kepala { transform: translateY(2.4px) rotate(-1.06deg); }
+.apis-jalan[data-pose='5'] .k-naik { transform: translateY(-4.0px) rotate(0.49deg); }
+.apis-jalan[data-pose='6'] .naik { transform: translateY(-7px); }
+.apis-jalan[data-pose='6'] .kepala { transform: translateY(0.0px) rotate(-1.50deg); }
+.apis-jalan[data-pose='6'] .k-naik { transform: translateY(4.0px) rotate(-0.50deg); }
+.apis-jalan[data-pose='7'] .naik { transform: translateY(0px); }
+.apis-jalan[data-pose='7'] .kepala { transform: translateY(-2.4px) rotate(-1.06deg); }
+.apis-jalan[data-pose='7'] .k-naik { transform: translateY(-4.0px) rotate(-0.49deg); }
+.apis-jalan .k-ekor { transform-origin: 724px 900px; animation: jalan-ek 1.76s step-end infinite; }
+@keyframes jalan-ek{0%{transform:rotate(0.00deg)}6.25%{transform:rotate(3.06deg)}12.5%{transform:rotate(5.66deg)}18.75%{transform:rotate(7.39deg)}25%{transform:rotate(8.00deg)}31.25%{transform:rotate(7.39deg)}37.5%{transform:rotate(5.66deg)}43.75%{transform:rotate(3.06deg)}50%{transform:rotate(0.00deg)}56.25%{transform:rotate(-3.06deg)}62.5%{transform:rotate(-5.66deg)}68.75%{transform:rotate(-7.39deg)}75%{transform:rotate(-8.00deg)}81.25%{transform:rotate(-7.39deg)}87.5%{transform:rotate(-5.66deg)}93.75%{transform:rotate(-3.06deg)}}
+.apis-jalan .k-kepala { transform-origin: 330px 610px; animation: jalan-kk 5.28s step-end infinite; }
+@keyframes jalan-kk{0%{transform:rotate(2deg)}12%{transform:rotate(-1deg)}24%{transform:rotate(2deg)}36%{transform:rotate(-1deg)}48%{transform:rotate(-7deg) translateY(-3px)}52%{transform:rotate(-12deg) translateY(-5px)}74%{transform:rotate(-7deg) translateY(-3px)}78%{transform:rotate(-1deg)}90%{transform:rotate(2deg)}}
+.apis-jalan .merem, .apis-jalan .k-merem { visibility: hidden; }
+.apis-jalan .mata { animation: jalan-mata 4.4s step-end infinite; }
+.apis-jalan .merem { animation: jalan-merem 4.4s step-end infinite; }
+.apis-jalan .k-melek { animation: jalan-mata 5.6s step-end -2s infinite; }
+.apis-jalan .k-merem { animation: jalan-merem 5.6s step-end -2s infinite; }
+@keyframes jalan-mata{0%{visibility:inherit}61%{visibility:hidden}65.5%{visibility:inherit}}
+@keyframes jalan-merem{0%{visibility:hidden}61%{visibility:inherit}65.5%{visibility:hidden}}
+
+/* ---------- Berhenti: kelakuannya dipilih lewat data-kelakuan (lihat gerak/acakDiam.js) ---------- */
+.apis-diam .napas{transform-origin:400px 1040px;animation:diam-napas 3.2s step-end infinite}
+@keyframes diam-napas{0%{transform:scaleY(1.0040)}6.25%{transform:scaleY(1.0063)}12.5%{transform:scaleY(1.0082)}18.75%{transform:scaleY(1.0095)}25%{transform:scaleY(1.0100)}31.25%{transform:scaleY(1.0095)}37.5%{transform:scaleY(1.0082)}43.75%{transform:scaleY(1.0063)}50%{transform:scaleY(1.0040)}56.25%{transform:scaleY(1.0017)}62.5%{transform:scaleY(0.9998)}68.75%{transform:scaleY(0.9985)}75%{transform:scaleY(0.9980)}81.25%{transform:scaleY(0.9985)}87.5%{transform:scaleY(0.9998)}93.75%{transform:scaleY(1.0017)}}
+.apis-diam .ekor{transform-origin:500px 684px;animation:diam-ekor 2.8s step-end infinite}
+@keyframes diam-ekor{0%{transform:rotate(0.00deg)}7.14286%{transform:rotate(3.04deg)}14.2857%{transform:rotate(5.47deg)}21.4286%{transform:rotate(6.82deg)}28.5714%{transform:rotate(6.82deg)}35.7143%{transform:rotate(5.47deg)}42.8571%{transform:rotate(3.04deg)}50%{transform:rotate(0.00deg)}57.1429%{transform:rotate(-3.04deg)}64.2857%{transform:rotate(-5.47deg)}71.4286%{transform:rotate(-6.82deg)}78.5714%{transform:rotate(-6.82deg)}85.7143%{transform:rotate(-5.47deg)}92.8571%{transform:rotate(-3.04deg)}}
+.apis-diam .k-badan{transform-origin:430px 712px;animation:diam-kb 2.2s step-end infinite}
+@keyframes diam-kb{0%{transform:scaleY(1.0060)}9.09091%{transform:scaleY(1.0125)}18.1818%{transform:scaleY(1.0169)}27.2727%{transform:scaleY(1.0179)}36.3636%{transform:scaleY(1.0151)}45.4545%{transform:scaleY(1.0094)}54.5455%{transform:scaleY(1.0026)}63.6364%{transform:scaleY(0.9969)}72.7273%{transform:scaleY(0.9941)}81.8182%{transform:scaleY(0.9951)}90.9091%{transform:scaleY(0.9995)}}
+.apis-diam .tel-r{transform-origin:372px 540px;animation:diam-tel 5.4s step-end infinite}
+.apis-diam .tel-l{transform-origin:288px 540px;animation:diam-tel2 7.2s step-end infinite}
+@keyframes diam-tel{0%{transform:none}70%{transform:rotate(13deg)}72%{transform:rotate(2deg)}74%{transform:rotate(11deg)}76%{transform:none}}
+@keyframes diam-tel2{0%{transform:none}38%{transform:rotate(-12deg)}40%{transform:none}}
+.apis-diam .kepala{transform-origin:402px 372px}
+.apis-diam .k-kepala{transform-origin:340px 620px}
+.apis-diam .cakar{transform-origin:314px 662px}
+.apis-diam .merem,.apis-diam .nguap,.apis-diam .senyum,.apis-diam .z,.apis-diam .k-merem{visibility:hidden}
+.apis-diam .gerak g{visibility:hidden}
+@keyframes diam-goyang{0%{transform:rotate(0.00deg)}4.16667%{transform:rotate(0.34deg)}8.33333%{transform:rotate(0.65deg)}12.5%{transform:rotate(0.92deg)}16.6667%{transform:rotate(1.13deg)}20.8333%{transform:rotate(1.26deg)}25%{transform:rotate(1.30deg)}29.1667%{transform:rotate(1.26deg)}33.3333%{transform:rotate(1.13deg)}37.5%{transform:rotate(0.92deg)}41.6667%{transform:rotate(0.65deg)}45.8333%{transform:rotate(0.34deg)}50%{transform:rotate(0.00deg)}54.1667%{transform:rotate(-0.34deg)}58.3333%{transform:rotate(-0.65deg)}62.5%{transform:rotate(-0.92deg)}66.6667%{transform:rotate(-1.13deg)}70.8333%{transform:rotate(-1.26deg)}75%{transform:rotate(-1.30deg)}79.1667%{transform:rotate(-1.26deg)}83.3333%{transform:rotate(-1.13deg)}87.5%{transform:rotate(-0.92deg)}91.6667%{transform:rotate(-0.65deg)}95.8333%{transform:rotate(-0.34deg)}}
+@keyframes diam-mata{0%{visibility:inherit}58%{visibility:hidden}62%{visibility:inherit}}
+@keyframes diam-merem{0%{visibility:hidden}58%{visibility:inherit}62%{visibility:hidden}}
+.apis-diam:not([data-kelakuan='tidur']):not([data-kelakuan='bangun']) .kepala{animation:diam-goyang 4.8s step-end infinite}
+.apis-diam:not([data-kelakuan='tidur']):not([data-kelakuan='bangun']) .mata{animation:diam-mata 4.6s step-end infinite}
+.apis-diam:not([data-kelakuan='tidur']):not([data-kelakuan='bangun']) .merem{animation:diam-merem 4.6s step-end infinite}
+.apis-diam[data-kelakuan='diam'] .k-kepala{animation:diam-goyang 3.6s step-end infinite}
+.apis-diam[data-kelakuan='elus'] .lengan-diam,.apis-diam[data-kelakuan='garuk'] .lengan-diam,.apis-diam[data-kelakuan='elus'] .mulut,.apis-diam[data-kelakuan='garuk'] .mulut,.apis-diam[data-kelakuan='elus'] .k-melek,.apis-diam[data-kelakuan='garuk'] .k-melek{visibility:hidden}
+.apis-diam[data-kelakuan='elus'] .senyum,.apis-diam[data-kelakuan='garuk'] .senyum,.apis-diam[data-kelakuan='elus'] .k-merem,.apis-diam[data-kelakuan='garuk'] .k-merem{visibility:inherit}
+.apis-diam[data-kelakuan='elus'] .lirik,.apis-diam[data-kelakuan='garuk'] .lirik{transform:translate(-4.5px,1px)}
+.apis-diam[data-kelakuan='elus'] .gerak .p1,.apis-diam[data-kelakuan='garuk'] .gerak .p1{visibility:visible}
+@keyframes diam-pose{0%{visibility:visible}12.5%{visibility:hidden}}
+.apis-diam[data-kelakuan='elus'] .p0{animation:diam-pose 1.2s step-end -0s infinite}
+.apis-diam[data-kelakuan='elus'] .p1{animation:diam-pose 1.2s step-end -1.05s infinite}
+.apis-diam[data-kelakuan='elus'] .p2{animation:diam-pose 1.2s step-end -0.9s infinite}
+.apis-diam[data-kelakuan='elus'] .p3{animation:diam-pose 1.2s step-end -0.75s infinite}
+.apis-diam[data-kelakuan='elus'] .p4{animation:diam-pose 1.2s step-end -0.6s infinite}
+.apis-diam[data-kelakuan='elus'] .p5{animation:diam-pose 1.2s step-end -0.45s infinite}
+.apis-diam[data-kelakuan='elus'] .p6{animation:diam-pose 1.2s step-end -0.3s infinite}
+.apis-diam[data-kelakuan='elus'] .p7{animation:diam-pose 1.2s step-end -0.15s infinite}
+.apis-diam[data-kelakuan='elus'] .k-kepala{animation:diam-manja 1.2s step-end infinite}
+@keyframes diam-manja{0%{transform:rotate(3deg) translateY(-3px)}12.5%{transform:rotate(4deg) translateY(-4px)}25%{transform:rotate(3deg) translateY(-2px)}37.5%{transform:rotate(1deg)}50%{transform:rotate(-1deg)}75%{transform:none}87.5%{transform:rotate(1deg) translateY(-1px)}}
+@keyframes diam-ga{0%{visibility:visible}50%{visibility:hidden}}
+.apis-diam[data-kelakuan='garuk'] .p0{animation:diam-ga .24s step-end infinite}
+.apis-diam[data-kelakuan='garuk'] .p1{animation:diam-ga .24s step-end -.12s infinite}
+.apis-diam[data-kelakuan='garuk'] .k-kepala{animation:diam-gk .48s step-end infinite}
+@keyframes diam-gk{0%{transform:rotate(7deg) translateY(-4px)}25%{transform:rotate(8.5deg) translateY(-5px)}50%{transform:rotate(7.5deg) translateY(-3px)}75%{transform:rotate(9deg) translateY(-5px)}}
+.apis-diam[data-kelakuan='tidur'] .kepala{animation:diam-jatuh 2.4s step-end forwards,diam-dengkur 3.2s step-end 2.4s infinite}
+@keyframes diam-jatuh{0%{transform:translate(0.0px,0.0px) rotate(0deg)}12%{transform:translate(-0.5px,0.7px) rotate(-1deg)}24%{transform:translate(-1.3px,1.8px) rotate(-2.6deg)}36%{transform:translate(-2.3px,3.2px) rotate(-4.6deg)}48%{transform:translate(-3.5px,4.9px) rotate(-7deg)}60%{transform:translate(-4.8px,6.7px) rotate(-9.6deg)}72%{transform:translate(-6.0px,8.4px) rotate(-12deg)}84%{transform:translate(-6.7px,9.4px) rotate(-13.4deg)}100%{transform:translate(-6.7px,9.4px) rotate(-13.4deg)}}
+@keyframes diam-dengkur{0%{transform:translate(-6.7px,9.4px) rotate(-13.4deg)}12.5%{transform:translate(-6.7px,10.5px) rotate(-14.0deg)}25%{transform:translate(-6.7px,11.0px) rotate(-14.2deg)}37.5%{transform:translate(-6.7px,10.5px) rotate(-14.0deg)}50%{transform:translate(-6.7px,9.4px) rotate(-13.4deg)}62.5%{transform:translate(-6.7px,8.3px) rotate(-12.8deg)}75%{transform:translate(-6.7px,7.8px) rotate(-12.6deg)}87.5%{transform:translate(-6.7px,8.3px) rotate(-12.8deg)}}
+.apis-diam[data-kelakuan='tidur'] .mata{visibility:hidden;animation:diam-mt 2.4s step-end 1 backwards}
+.apis-diam[data-kelakuan='tidur'] .merem{visibility:inherit;animation:diam-mr 2.4s step-end 1 backwards}
+@keyframes diam-mt{0%{visibility:inherit}20%{visibility:hidden}28%{visibility:inherit}44%{visibility:hidden}100%{visibility:hidden}}
+@keyframes diam-mr{0%{visibility:hidden}20%{visibility:inherit}28%{visibility:hidden}44%{visibility:inherit}100%{visibility:inherit}}
+.apis-diam[data-kelakuan='tidur'] .z0{animation:diam-z0 3s step-end 1.6s infinite}
+@keyframes diam-z0{0%{visibility:inherit}86%{visibility:hidden}}
+.apis-diam[data-kelakuan='tidur'] .z1{animation:diam-z1 3s step-end 2.0s infinite}
+@keyframes diam-z1{0%{visibility:inherit}78%{visibility:hidden}}
+.apis-diam[data-kelakuan='tidur'] .z2{animation:diam-z2 3s step-end 2.4s infinite}
+@keyframes diam-z2{0%{visibility:inherit}70%{visibility:hidden}}
+.apis-diam[data-kelakuan='tidur'] .k-melek{animation:diam-km 2s step-end 1 backwards}
+.apis-diam[data-kelakuan='tidur'] .k-merem{animation:diam-kr 2s step-end 1 backwards}
+@keyframes diam-km{0%{visibility:hidden}100%{visibility:inherit}}
+@keyframes diam-kr{0%{visibility:inherit}100%{visibility:hidden}}
+.apis-diam[data-kelakuan='tidur'] .k-lirik{transform:translate(2px,-3px)}
+.apis-diam[data-kelakuan='tidur'] .k-kepala{animation:diam-tengok 2.4s step-end 2s infinite}
+@keyframes diam-tengok{0%{transform:rotate(-3deg) translateY(-3px)}30%{transform:rotate(-5deg) translateY(-5px)}60%{transform:rotate(-7deg) translateY(-5px)}80%{transform:rotate(-4deg) translateY(-3px)}}
+.apis-diam[data-kelakuan='tidur'] .cakar{animation:diam-colek 2.4s step-end 2.6s infinite}
+@keyframes diam-colek{0%{transform:none}8%{transform:rotate(16deg)}14%{transform:rotate(30deg)}20%{transform:rotate(8deg)}26%{transform:rotate(28deg)}32%{transform:rotate(8deg)}38%{transform:none}}
+.apis-diam[data-kelakuan='bangun'] .kepala{animation:diam-kaget 1.2s step-end forwards}
+@keyframes diam-kaget{0%{transform:translateY(-7px) rotate(4deg)}14%{transform:translateY(-9px) rotate(5deg)}30%{transform:translateY(-4px) rotate(2deg)}50%{transform:rotate(-1deg)}72%{transform:rotate(1deg)}100%{transform:none}}
+.apis-diam[data-kelakuan='bangun'] .mulut{visibility:hidden}
+.apis-diam[data-kelakuan='bangun'] .nguap{visibility:inherit}
+.apis-diam[data-kelakuan='bangun'] .alis{transform:translateY(-9px)}
+.apis-diam[data-kelakuan='bangun'] .lirik{transform:translateY(-1px)}
+
+/* ---------- Tombol "Jeda gerakan" ---------- */
+html[data-jeda] .apis * { animation-play-state: paused !important; }
