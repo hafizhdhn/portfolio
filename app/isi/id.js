@@ -95,7 +95,7 @@ export default {
     judul: 'Yang di balik gambarnya',
     foto: 'Pas foto Hafizh Ramadhan',
     isi: [
-      'Nama gua Hafizh Ramadhan, dipanggil Apis. Gua kuliah S1 Sistem Informasi di UPN "Veteran" Jawa Timur sejak 2024.',
+      'Nama gua Hafizh Ramadhan, dipanggil Apis. Gua asal Jakarta, tapi sejak 2024 kuliah S1 Sistem Informasi di UPN "Veteran" Jawa Timur, Surabaya.',
       'Awalnya cuma suka main game, lama-lama penasaran cara bikinnya. Sekarang gua bikin web dari tampilan sampai database, dan suatu hari nanti pengen jadi game developer.',
     ],
     terbuka: 'Gua lagi terbuka buat magang, posisi junior, dan kolaborasi.',
@@ -158,7 +158,7 @@ export default {
       },
     ],
     pendidikan: 'Pendidikan',
-    sekolah: { waktu: '2024 sampai sekarang, perkiraan lulus 2028', nama: 'S1 Sistem Informasi', tempat: 'UPN "Veteran" Jawa Timur' },
+    sekolah: { waktu: '2024 sampai sekarang, perkiraan lulus 2028', nama: 'S1 Sistem Informasi', tempat: 'UPN "Veteran" Jawa Timur, Surabaya. IPK 3,78 dari 4,00' },
     cv: 'Versi satu halamannya ada di CV.',
   },
   projek: {

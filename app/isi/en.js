@@ -95,7 +95,7 @@ export default {
     judul: 'The person behind the doodles',
     foto: 'Portrait of Hafizh Ramadhan',
     isi: [
-      'My name is Hafizh Ramadhan, and people call me Apis. I\'ve been studying Information Systems at UPN "Veteran" Jawa Timur since 2024.',
+      'My name is Hafizh Ramadhan, and people call me Apis. I\'m from Jakarta, and since 2024 I\'ve been studying Information Systems at UPN "Veteran" Jawa Timur in Surabaya.',
       'It started with playing games, then with wondering how they were made. Today I build websites from the interface down to the database, and one day I want to be a game developer.',
     ],
     terbuka: 'I\'m open to internships, junior roles, and collaborations.',
@@ -158,7 +158,7 @@ export default {
       },
     ],
     pendidikan: 'Education',
-    sekolah: { waktu: '2024 to present, expected 2028', nama: 'Bachelor of Information Systems', tempat: 'UPN "Veteran" Jawa Timur' },
+    sekolah: { waktu: '2024 to present, expected 2028', nama: 'Bachelor of Information Systems', tempat: 'UPN "Veteran" Jawa Timur, Surabaya. GPA 3.78 out of 4.00' },
     cv: 'The one-page version is in my CV (in Indonesian).',
   },
   projek: {
